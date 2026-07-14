@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* MongoDB Atlas Design System Palette - PERMANENT WHITE & GREEN */
+  --background: 0 0% 100%;
+  --foreground: 210 40% 9%;
+  
+  --primary: 161 100% 20%; /* #00684A */
+  --primary-foreground: 160 100% 95%;
+  
+  --secondary: 160 80% 96%; /* #E3FCF7 */
+  --secondary-foreground: 161 100% 20%;
+  
+  --border: 161 30% 90%;
+  --ring: 161 100% 20%;
+}
+
+/* REMOVED DARK MODE OVERRIDES TO PREVENT WHITE-ON-WHITE BUGS */
+
+@layer base {
+  body {
+    background-color: white !important;
+    color: #001E2B !important;
+    font-family: 'Outfit', sans-serif;
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .btn-atlas-primary {
+    @apply bg-[#00684A] hover:bg-[#00593f] text-white font-bold py-2.5 px-6 rounded-md transition-all shadow-md shadow-[#00684A]/10 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-atlas-secondary {
+    @apply bg-white border border-[#00684A]/30 text-[#00684A] hover:bg-[#E3FCF7] font-bold py-2.5 px-6 rounded-md transition-all flex items-center justify-center gap-2;
+  }
+
+  .input-atlas {
+    @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-md focus:ring-2 focus:ring-[#00684A]/20 focus:border-[#00684A] outline-none transition-all text-slate-900 font-medium;
+  }
+
+  .atlas-card {
+    @apply bg-white border border-slate-100 rounded-xl shadow-sm hover:shadow-md transition-all duration-300;
+  }
+}
+
+/* Force dark text for visibility, except for terminal logs */
+h1:not(.sys-log), h2:not(.sys-log), h3:not(.sys-log), h4:not(.sys-log), p:not(.sys-log), span:not(.sys-log), label:not(.sys-log) {
+  color: #001E2B !important;
+}
+
+/* Terminal System Logs Colors */
+.sys-log {
+  /* default terminal color if not specified */
+}
+.sys-log-green { color: #34d399 !important; }
+.sys-log-amber { color: #fbbf24 !important; }
+.sys-log-rose { color: #fb7185 !important; }
+.sys-log-blue { color: #60a5fa !important; }
+.sys-log-purple { color: #c084fc !important; }
+.sys-log-slate { color: #94a3b8 !important; }
+
+/* Landing Page Dark Section overrides */
+.force-light-text { color: white !important; }
+.force-light-text-emerald { color: #34d399 !important; }
+.force-light-text-slate { color: #94a3b8 !important; }
+
+/* Special case for green text */
+.text-green-atlas {
+  color: #00684A !important;
+}
+
+.bg-green-atlas {
+  background-color: #00684A !important;
+}
+
+.atlas-grid-bg {
+  background-image: radial-gradient(#00684A 0.5px, transparent 0.5px);
+  background-size: 30px 30px;
+  background-position: center;
+  opacity: 0.05;
+}
